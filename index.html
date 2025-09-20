@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floating Timer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: url("https://storage.googleapis.com/glide-prod.appspot.com/uploads-v2/n9Cajf1I8WqZMCAGFAN3/pub/r9yAa0z4jPiOALiWmODl.gif") 
+                  no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    #timer {
+      font-size: 4em;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8),
+                   0 0 20px rgba(0,255,255,0.7),
+                   0 0 40px rgba(0,255,255,1);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0) rotateY(0deg); }
+      50%  { transform: translateY(-20px) rotateY(15deg); }
+      100% { transform: translateY(0) rotateY(0deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="timer">00:00</div>
+
+  <script>
+    let time = 5 * 60; // 5 minutes countdown
+    const timerEl = document.getElementById("timer");
+
+    function tick() {
+      let m = Math.floor(time / 60);
+      let s = time % 60;
+      if (s < 10) s = "0" + s;
+      timerEl.textContent = `${m}:${s}`;
+      if (time > 0) time--;
+    }
+
+    setInterval(tick, 1000);
+    tick();
+  </script>
+</body>
+</html>
